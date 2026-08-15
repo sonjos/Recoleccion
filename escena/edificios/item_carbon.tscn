@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dja5d5fmw5keb"]
+
+[ext_resource type="ArrayMesh" uid="uid://bp2fy04b7vw6k" path="res://assets/terreno/Models/OBJ format/rocks.obj" id="1_uat2y"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dklp6"]
+size = Vector3(0.6948242, 0.3826294, 0.62072754)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dklp6"]
+albedo_color = Color(0.0253638, 0.0253638, 0.025363795, 1)
+
+[node name="ItemCarbon" type="RigidBody3D" unique_id=2039362589]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1857478045]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020751953, 0.21878052, -0.005065918)
+shape = SubResource("BoxShape3D_dklp6")
+
+[node name="Rocks" type="MeshInstance3D" parent="." unique_id=168653376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034563184, 1.1920929e-07, -0.038141012)
+material_override = SubResource("StandardMaterial3D_dklp6")
+mesh = ExtResource("1_uat2y")

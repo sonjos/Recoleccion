@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://1xy2m3q1s635"
+path="res://.godot/imported/wheelchair-power.obj-5e3229f90587a457e2496812ce4b8418.mesh"
+
+[deps]
+
+files=["res://.godot/imported/wheelchair-power.obj-5e3229f90587a457e2496812ce4b8418.mesh"]
+
+source_file="res://assets/Personaje/Models/OBJ format/wheelchair-power.obj"
+dest_files=["res://.godot/imported/wheelchair-power.obj-5e3229f90587a457e2496812ce4b8418.mesh", "res://.godot/imported/wheelchair-power.obj-5e3229f90587a457e2496812ce4b8418.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

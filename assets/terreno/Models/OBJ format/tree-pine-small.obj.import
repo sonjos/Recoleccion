@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dp4k4vh22j0kj"
+path="res://.godot/imported/tree-pine-small.obj-0335d6a490625476486444d58b54e778.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tree-pine-small.obj-0335d6a490625476486444d58b54e778.mesh"]
+
+source_file="res://assets/terreno/Models/OBJ format/tree-pine-small.obj"
+dest_files=["res://.godot/imported/tree-pine-small.obj-0335d6a490625476486444d58b54e778.mesh", "res://.godot/imported/tree-pine-small.obj-0335d6a490625476486444d58b54e778.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

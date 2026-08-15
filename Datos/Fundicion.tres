@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://dsjyi3v3engqa"]
+
+[ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="1_m8it5"]
+[ext_resource type="PackedScene" uid="uid://i1cejju3koom" path="res://escena/edificios/edificio_carbon.tscn" id="1_mveop"]
+
+[resource]
+script = ExtResource("1_m8it5")
+nombre = "Fundicon"
+coste = {
+"madera": 15,
+"piedra": 10
+}
+tipo_recurso_producido = "carbon"
+coste_por_tick = {
+"madera": 2.0
+}
+escena_edificio = ExtResource("1_mveop")
+metadata/_custom_type_script = "uid://cfi0tsx716snm"

@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://0euq7i1fq8jc"]
+
+[ext_resource type="Script" uid="uid://cko028ja7n7vq" path="res://script/interfaz_juego.gd" id="1_ilgvs"]
+
+[node name="InterfazJuego" type="Control" unique_id=186075727]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+mouse_filter = 2
+script = ExtResource("1_ilgvs")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=516848541]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=1878802016]
+layout_mode = 2
+
+[node name="LabelMadera" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1241264576]
+layout_mode = 2
+text = "Madera: 100"
+
+[node name="LabelPiedra" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1709931985]
+layout_mode = 2
+text = "Piedra: 50"
+
+[node name="LabelEnergia" type="Label" parent="PanelContainer/HBoxContainer" unique_id=440526477]
+layout_mode = 2
+text = "Energia: 0"
+
+[node name="LabelCarbon" type="Label" parent="PanelContainer/HBoxContainer" unique_id=2016302180]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Carbon:0"
+
+[node name="PanelMenu" type="PanelContainer" parent="." unique_id=1123068491]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -84.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="ContenedorBotones" type="ScrollContainer" parent="PanelMenu" unique_id=1097632985]
+custom_minimum_size = Vector2(50, 60)
+layout_mode = 2
+size_flags_vertical = 8
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMenu/ContenedorBotones" unique_id=1219982215]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="BotonRecolector" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=216614373]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🪵 (20 M)"
+
+[node name="BotonGenerador" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1872063654]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Generador (30M, 20P)"
+
+[node name="BotonDemoler" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1722416425]
+unique_name_in_owner = true
+layout_mode = 2
+text = "D 🗑️"
+
+[node name="BotonCancelar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1751796362]
+unique_name_in_owner = true
+layout_mode = 2
+text = "C ❌"
+
+[node name="BotonGuardar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=2082723128]
+unique_name_in_owner = true
+layout_mode = 2
+text = "G💾"
+
+[node name="BotonCargar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1462072349]
+unique_name_in_owner = true
+layout_mode = 2
+text = "C📂"
+
+[node name="BotonFundicion" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=277041843]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Fundición (15M, 10P)"
+
+[node name="BotonCantera" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=754642220]
+unique_name_in_owner = true
+layout_mode = 2
+text = "🪨(30)"
+
+[node name="BotonAlmacen" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1156449070]
+unique_name_in_owner = true
+layout_mode = 2
+text = "📦 Almacén (40M, 20P)"
+
+[node name="PanelDetalles" type="PanelContainer" parent="." unique_id=2016026613]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(250, 180)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_bottom = 180.0
+grow_horizontal = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelDetalles" unique_id=1573037111]
+layout_mode = 2
+
+[node name="LabelNombre" type="Label" parent="PanelDetalles/VBoxContainer" unique_id=321808960]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nombre"
+
+[node name="LabelNivel" type="Label" parent="PanelDetalles/VBoxContainer" unique_id=802469978]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Nivel"
+
+[node name="LabelProduccion" type="Label" parent="PanelDetalles/VBoxContainer" unique_id=222815052]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Produccion"
+
+[node name="LabelConsumo" type="Label" parent="PanelDetalles/VBoxContainer" unique_id=2138317747]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Consumo"
+
+[node name="BotonMejorarUI" type="Button" parent="PanelDetalles/VBoxContainer" unique_id=435861328]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Mejorar"
+
+[node name="BotonCerrarPanel" type="Button" parent="PanelDetalles/VBoxContainer" unique_id=1006312411]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Cerrar"
+
+[node name="BotonInvestigacion" type="Button" parent="." unique_id=412355821]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Investigacion
+"
+
+[node name="PanelInvestigacion" type="PanelContainer" parent="." unique_id=1904543260]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(450, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -150.0
+offset_right = 225.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxMain" type="VBoxContainer" parent="PanelInvestigacion" unique_id=1442485574]
+layout_mode = 2
+
+[node name="Header" type="HBoxContainer" parent="PanelInvestigacion/VBoxMain" unique_id=427074100]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="PanelInvestigacion/VBoxMain/Header" unique_id=1022012340]
+layout_mode = 2
+
+[node name="BotonCerrarInvestigacion" type="Button" parent="PanelInvestigacion/VBoxMain/Header" unique_id=2094481333]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+text = "x"
+
+[node name="Laboratorio de Investigación" type="Label" parent="PanelInvestigacion/VBoxMain/Header" unique_id=857841265]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+text = "                             🔬 Tecno"
+
+[node name="ListaTecnologias" type="ScrollContainer" parent="PanelInvestigacion/VBoxMain" unique_id=830301593]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelInvestigacion/VBoxMain/ListaTecnologias" unique_id=1140741873]
+layout_mode = 2
+
+[node name="PanelEvento" type="PanelContainer" parent="." unique_id=689936531]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.5
+offset_top = 47.0
+offset_right = -7.5
+offset_bottom = 87.0
+grow_horizontal = 2
+
+[node name="LabelEvento" type="Label" parent="PanelEvento" unique_id=1302309702]
+unique_name_in_owner = true
+layout_mode = 2

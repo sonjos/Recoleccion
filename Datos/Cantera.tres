@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://cwd46h3hbwwrb"]
+
+[ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="1_4wx8v"]
+
+[resource]
+script = ExtResource("1_4wx8v")
+nombre = "cantera"
+coste = {
+"madera": 30
+}
+tipo_recurso_producido = "piedra"
+metadata/_custom_type_script = "uid://cfi0tsx716snm"

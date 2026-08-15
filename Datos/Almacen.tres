@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://cyinfrpfde5w7"]
+
+[ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="1_xj2t5"]
+
+[resource]
+script = ExtResource("1_xj2t5")
+nombre = "Almacén"
+coste = {
+"madera": 50
+}
+tipo_recurso_producido = ""
+capacidad_almacen = {
+"carbon": 300.0,
+"energia": 300.0,
+"madera": 300.0,
+"piedra": 300.0
+}
+metadata/_custom_type_script = "uid://cfi0tsx716snm"

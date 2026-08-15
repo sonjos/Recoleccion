@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://i1cejju3koom"]
+
+[ext_resource type="Script" uid="uid://tesdltjoy3di" path="res://script/edificio/edificio_carbon.gd" id="1_0bkht"]
+[ext_resource type="ArrayMesh" uid="uid://noxj241qs0u7" path="res://assets/estrucFactory/Models/OBJ format/machine-connection-pipe.obj" id="2_j62cu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qn5ej"]
+size = Vector3(1, 1.984375, 1.5793457)
+
+[node name="EdificioCarbon" type="Node3D" unique_id=1590506441]
+script = ExtResource("1_0bkht")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2131282214]
+mesh = ExtResource("2_j62cu")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1968524512]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1069551575]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8125, 0.024536133)
+shape = SubResource("BoxShape3D_qn5ej")
+
+[node name="PuntoSalida" type="Marker3D" parent="." unique_id=198455296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53442085, -0.74293464)
+
+[node name="IndicadorEstado" type="OmniLight3D" parent="." unique_id=1888000846]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=292006509]
+transform = Transform3D(1, 0, 0, 0, 0.95820504, 0.28608242, 0, -0.28608242, 0.95820504, 0, 1.0870064, 3.1392803)

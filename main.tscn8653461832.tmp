@@ -1,0 +1,142 @@
+[gd_scene format=3 uid="uid://cmyxmqdjcmwb3"]
+
+[ext_resource type="Script" uid="uid://ber04su0duvi8" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://daucyxsub81d8" path="res://estrucFactory/Previews/top.png" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://bvwntwok15g23" path="res://resource_label.gd" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://c5my7b3dkdjgp" path="res://Edificios/Previews/building-c.png" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://mra8ie23lb8h" path="res://jugador.tscn" id="5_lquwl"]
+
+[sub_resource type="Sky" id="Sky_fodb4"]
+
+[sub_resource type="Environment" id="Environment_dklp6"]
+background_mode = 2
+sky = SubResource("Sky_fodb4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjym4"]
+albedo_texture = ExtResource("2_lquwl")
+albedo_texture_force_srgb = true
+metallic = 1.0
+metallic_texture = ExtResource("3_7mycd")
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+
+[node name="Main" type="Node3D" unique_id=605176452]
+script = ExtResource("1_h2yge")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=617075307]
+environment = SubResource("Environment_dklp6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2062945772]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, -45, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=303111464]
+transform = Transform3D(20, 0, 0, 0, 20, 0, 0, 0, 20, 0, 0, 0)
+use_collision = true
+size = Vector3(50, 1, 50)
+material = SubResource("StandardMaterial3D_kjym4")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1457419554]
+
+[node name="ResourceLabel" type="Label" parent="CanvasLayer" unique_id=1067576103]
+offset_left = 312.0
+offset_top = 6.0
+offset_right = 1131.0
+offset_bottom = 55.0
+text = "Madera: 100     Oro:50"
+label_settings = SubResource("LabelSettings_lquwl")
+script = ExtResource("3_1bvp3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=655136085]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BtnConstruir" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=613335736]
+layout_mode = 2
+text = "maquinas
+"
+
+[node name="Btncasas" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=2145460384]
+layout_mode = 2
+text = "Casas"
+
+[node name="BtnReclutar" type="Button" parent="CanvasLayer/HBoxContainer" unique_id=1247232580]
+layout_mode = 2
+text = "Aldeano"
+
+[node name="ScrollMaquinas" type="ScrollContainer" parent="CanvasLayer" unique_id=1789335931]
+custom_minimum_size = Vector2(180, 200)
+offset_left = 1.0
+offset_top = 42.0
+offset_right = 429.0
+offset_bottom = 315.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ScrollMaquinas" unique_id=2082109814]
+layout_mode = 2
+
+[node name="BtnMina" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=1157634469]
+modulate = Color(1, 0.84313726, 0, 1)
+layout_mode = 2
+text = "🪙 Mina Oro (100 Mad | 80 Pie | 30 Hie | 50 Com)"
+
+[node name="BtnAserradero" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=165093520]
+modulate = Color(0.627451, 0.41568628, 0.23529412, 1)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "🪵 Aserradero (50 Madera)"
+
+[node name="BtnCantera" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=1045111858]
+modulate = Color(0.5019608, 0.5019608, 0.5019608, 1)
+layout_mode = 2
+text = "🪨 Cantera (60 Mad | 30 Com)"
+
+[node name="BtnMolino" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=1529657098]
+modulate = Color(0.8235294, 0.7058824, 0.54901963, 1)
+layout_mode = 2
+text = "🌾 Molino (40 Mad | 20 Agu)"
+
+[node name="BtnAgua" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=2065817722]
+modulate = Color(0.2, 0.6, 1, 1)
+layout_mode = 2
+text = "💧 Pozo (30 Mad | 10 Pie)"
+
+[node name="BtnHierro" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=168853703]
+modulate = Color(0.27450982, 0.50980395, 0.7058824, 1)
+layout_mode = 2
+text = "⚙️ Mina Hierro (80 Mad | 50 Pie | 20 Car)"
+
+[node name="BtnCarbon" type="Button" parent="CanvasLayer/ScrollMaquinas/VBoxContainer" unique_id=239152057]
+modulate = Color(0.2, 0.2, 0.2, 1)
+layout_mode = 2
+text = "Mina Carbón (70 Mad | 30 Pie)"
+
+[node name="ScrollCasas" type="ScrollContainer" parent="CanvasLayer" unique_id=1843710470]
+visible = false
+custom_minimum_size = Vector2(180, 200)
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 218.0
+offset_bottom = 347.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/ScrollCasas" unique_id=2065881413]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BtnCasaSimple" type="Button" parent="CanvasLayer/ScrollCasas/VBoxContainer" unique_id=588415113]
+layout_mode = 2
+text = "Casa Simple"
+
+[node name="jugador" parent="." unique_id=949801689 instance=ExtResource("5_lquwl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4580481, 10.179057, 0)
+
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/BtnConstruir" to="." method="_on_btn_construir_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/Btncasas" to="." method="_on_btncasas_pressed"]
+[connection signal="pressed" from="CanvasLayer/HBoxContainer/BtnReclutar" to="." method="_on_btn_reclutar_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnMina" to="." method="_on_btn_mina_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnAserradero" to="." method="_on_btn_aserradero_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnCantera" to="." method="_on_btn_cantera_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnMolino" to="." method="_on_btn_molino_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnAgua" to="." method="_on_btn_agua_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnHierro" to="." method="_on_btn_hierro_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollMaquinas/VBoxContainer/BtnCarbon" to="." method="_on_btn_carbon_pressed"]
+[connection signal="pressed" from="CanvasLayer/ScrollCasas/VBoxContainer/BtnCasaSimple" to="." method="_on_btn_casa_simple_pressed"]

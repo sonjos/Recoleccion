@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://biyflw1l45ksn"
+path="res://.godot/imported/building-n.obj-12f3581d0b80a4f5ff9d8448bd8839bf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/building-n.obj-12f3581d0b80a4f5ff9d8448bd8839bf.mesh"]
+
+source_file="res://assets/Edificios/Models/OBJ format/building-n.obj"
+dest_files=["res://.godot/imported/building-n.obj-12f3581d0b80a4f5ff9d8448bd8839bf.mesh", "res://.godot/imported/building-n.obj-12f3581d0b80a4f5ff9d8448bd8839bf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

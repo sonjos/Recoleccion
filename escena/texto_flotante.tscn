@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://4rchdnd1dp3p"]
+
+[ext_resource type="Script" uid="uid://xow8jvq8ytw8" path="res://script/texto_flotante.gd" id="1_i6xi4"]
+
+[node name="TextoFlotante" type="Label3D" unique_id=1709701869]
+pixel_size = 0.015
+billboard = 1
+modulate = Color(0, 1, 0.49803922, 1)
+text = "+2 Madera"
+font_size = 48
+script = ExtResource("1_i6xi4")

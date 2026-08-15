@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c55oqy4yqm8hl"]
+
+[ext_resource type="Script" uid="uid://bhnwcpgmmbur6" path="res://script/edificio/edificio_madera.gd" id="1_xth3h"]
+[ext_resource type="ArrayMesh" uid="uid://xpgqy8583oas" path="res://assets/estrucFactory/Models/OBJ format/machine-fortified.obj" id="2_2roby"]
+[ext_resource type="ArrayMesh" uid="uid://lamyayjvmsbr" path="res://assets/terreno/Models/OBJ format/saw.obj" id="3_2roby"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y2tvk"]
+size = Vector3(1, 1.5941162, 1.4953613)
+
+[sub_resource type="Animation" id="Animation_e2g5e"]
+length = 0.001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5515977, 0, 3.1415927)]
+}
+
+[sub_resource type="Animation" id="Animation_30dhy"]
+resource_name = "giro_sierra"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.99),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5515977, 0, 3.1415927), Vector3(-1.5515977, 6.2831855, 3.1415927)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xsdcj"]
+_data = {
+&"RESET": SubResource("Animation_e2g5e"),
+&"giro_sierra": SubResource("Animation_30dhy")
+}
+
+[node name="EdificioMadera" type="Node3D" unique_id=1530452754]
+script = ExtResource("1_xth3h")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1698309906]
+mesh = ExtResource("2_2roby")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=904562865]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=440010057]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5673218, -0.01574707)
+shape = SubResource("BoxShape3D_y2tvk")
+
+[node name="PuntoSalida" type="Marker3D" parent="." unique_id=1802701610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6168473, 0.9434645)
+
+[node name="IndicadorEstado" type="OmniLight3D" parent="." unique_id=2043644890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3160982, 0.16096914)
+light_energy = 2.0
+omni_range = 3.0
+
+[node name="Sierra" type="MeshInstance3D" parent="." unique_id=124218349]
+transform = Transform3D(-0.99999994, 8.742278e-08, 0, -1.6782927e-09, -0.019197432, 0.9998158, 8.7406654e-08, 0.9998157, 0.019197434, -0.018344223, 0.3480265, 0.20194107)
+mesh = ExtResource("3_2roby")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sierra" unique_id=1032838607]
+libraries/ = SubResource("AnimationLibrary_xsdcj")
+autoplay = &"RESET"

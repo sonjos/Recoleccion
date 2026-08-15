@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://capytfn8q2qrm"
+path="res://.godot/imported/cog-d.obj-8551bf7b3d7383813b1d1359453d587f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cog-d.obj-8551bf7b3d7383813b1d1359453d587f.mesh"]
+
+source_file="res://assets/estrucFactory/Models/OBJ format/cog-d.obj"
+dest_files=["res://.godot/imported/cog-d.obj-8551bf7b3d7383813b1d1359453d587f.mesh", "res://.godot/imported/cog-d.obj-8551bf7b3d7383813b1d1359453d587f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

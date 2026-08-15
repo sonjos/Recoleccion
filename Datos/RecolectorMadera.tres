@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://cjm7p4oaeym"]
+
+[ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="1_wlvh8"]
+[ext_resource type="PackedScene" uid="uid://c55oqy4yqm8hl" path="res://escena/edificios/edificio_madera.tscn" id="1_yqlbs"]
+
+[resource]
+script = ExtResource("1_wlvh8")
+nombre = "Recolector de Madera"
+tasa_produccion = 2.0
+escena_edificio = ExtResource("1_yqlbs")
+metadata/_custom_type_script = "uid://cfi0tsx716snm"

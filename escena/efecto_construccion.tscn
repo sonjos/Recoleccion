@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dum2nh6nfwgrj"]
+
+[ext_resource type="Script" uid="uid://d13o7pegl6edd" path="res://script/efecto_construccion.gd" id="1_rbtuc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rbtuc"]
+albedo_color = Color(0.85490197, 0.33333334, 0, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dklp6"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_fodb4"]
+lightmap_size_hint = Vector2i(1, 1)
+radius = 0.4
+height = 0.2
+
+[node name="EfectoConstruccion" type="GPUParticles3D" unique_id=519792880]
+material_override = SubResource("StandardMaterial3D_rbtuc")
+emitting = false
+amount = 20
+lifetime = 0.6
+one_shot = true
+explosiveness = 0.85
+process_material = SubResource("ParticleProcessMaterial_dklp6")
+draw_pass_1 = SubResource("SphereMesh_fodb4")
+script = ExtResource("1_rbtuc")

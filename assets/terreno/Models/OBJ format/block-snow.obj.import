@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cb7tbjgaroees"
+path="res://.godot/imported/block-snow.obj-36a14cca8251a4e068af801219509f3c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/block-snow.obj-36a14cca8251a4e068af801219509f3c.mesh"]
+
+source_file="res://assets/terreno/Models/OBJ format/block-snow.obj"
+dest_files=["res://.godot/imported/block-snow.obj-36a14cca8251a4e068af801219509f3c.mesh", "res://.godot/imported/block-snow.obj-36a14cca8251a4e068af801219509f3c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
