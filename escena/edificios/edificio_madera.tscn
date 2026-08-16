@@ -57,13 +57,8 @@ mesh = ExtResource("2_2roby")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5673218, -0.01574707)
 shape = SubResource("BoxShape3D_y2tvk")
 
-[node name="PuntoSalida" type="Marker3D" parent="." unique_id=1802701610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6168473, 0.9434645)
-
 [node name="IndicadorEstado" type="OmniLight3D" parent="." unique_id=2043644890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3160982, 0.16096914)
-light_energy = 2.0
-omni_range = 3.0
 
 [node name="Sierra" type="MeshInstance3D" parent="." unique_id=124218349]
 transform = Transform3D(-0.99999994, 8.742278e-08, 0, -1.6782927e-09, -0.019197432, 0.9998158, 8.7406654e-08, 0.9998157, 0.019197434, -0.018344223, 0.3480265, 0.20194107)

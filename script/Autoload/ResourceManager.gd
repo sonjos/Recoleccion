@@ -26,7 +26,6 @@ const CAPACIDAD_BASE: float = 200.0
 const TIEMPO_TICK: float = 1.0
 
 
-
 func _process(delta: float) -> void:
 	temporizador_tick += delta
 	if temporizador_tick >= TIEMPO_TICK:
@@ -47,9 +46,14 @@ func recargar_capacidad_maxima() -> void:
 
 	# Sumamos las capacidades de todos los almacenes construidos
 	for celda in GridManager.datos_cuadricula:
-		var nodo_edificio = GridManager.datos_cuadricula[celda]
-		if is_instance_valid(nodo_edificio) and nodo_edificio is Edificio:
-			if nodo_edificio.datos and "capacidad_almacen" in nodo_edificio.datos:
+		# CORRECCIÓN: Accedemos al nodo a través de la clave "nodo" que usa tu GridManager
+		var datos_celda = GridManager.datos_cuadricula[celda]
+		var nodo_edificio = datos_celda.nodo if (datos_celda is Dictionary and "nodo" in datos_celda) else datos_celda
+		
+		# Ahora nodo_edificio es el edificio, y ya tiene su variable 'datos' cargada (.tres)
+		if is_instance_valid(nodo_edificio) and "datos" in nodo_edificio and nodo_edificio.datos:
+			# Accedemos a la propiedad .tres (datos) igual que cualquier otro edificio
+			if "capacidad_almacen" in nodo_edificio.datos:
 				for tipo_res in nodo_edificio.datos.capacidad_almacen:
 					var bonos = nodo_edificio.datos.capacidad_almacen[tipo_res] * nodo_edificio.nivel_actual
 					if capacidad_maxima.has(tipo_res):

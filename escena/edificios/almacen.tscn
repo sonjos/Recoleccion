@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c0xb5x5wfygo1"]
+
+[ext_resource type="ArrayMesh" uid="uid://mrv4hd60hbec" path="res://assets/Edificios/Models/OBJ format/building-c.obj" id="1_f4pds"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dklp6"]
+size = Vector3(1, 1.0956421, 1)
+
+[node name="Almacen" type="Node3D" unique_id=1572965919]
+
+[node name="BuildingC" type="MeshInstance3D" parent="." unique_id=1550648705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2753198, 0, 0.5669215)
+mesh = ExtResource("1_f4pds")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="BuildingC" unique_id=1780643668]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingC/StaticBody3D" unique_id=567627519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3944397, 0)
+shape = SubResource("BoxShape3D_dklp6")

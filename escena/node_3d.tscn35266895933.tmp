@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c0pr4mqxqprut"]
+
+[ext_resource type="Script" uid="uid://cwrl7ya8t2p03" path="res://script/escenaControladorConstruccion.gd" id="1_aviy2"]
+[ext_resource type="ArrayMesh" uid="uid://cap8lirrkurpp" path="res://assets/estrucFactory/Models/OBJ format/top-large-checkerboard.obj" id="2_un4e8"]
+[ext_resource type="PackedScene" uid="uid://0euq7i1fq8jc" path="res://escena/interfaz_juego.tscn" id="2_whxdq"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_un4e8"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_nvgh1"]
+sky_material = SubResource("ProceduralSkyMaterial_un4e8")
+
+[sub_resource type="Environment" id="Environment_mmgen"]
+background_mode = 2
+sky = SubResource("Sky_nvgh1")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_aviy2"]
+size = Vector3(50, 1, 50)
+
+[node name="Principal" type="Node3D" unique_id=1163432521]
+script = ExtResource("1_aviy2")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=955554315]
+environment = SubResource("Environment_mmgen")
+
+[node name="Suelo" type="StaticBody3D" parent="." unique_id=2095183100]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Suelo" unique_id=1512961001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_aviy2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Suelo" unique_id=23879739]
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, 0, 0)
+mesh = ExtResource("2_un4e8")
+
+[node name="Camera3D" type="Camera3D" parent="Suelo" unique_id=1501300243]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 10, 10)
+current = true
+
+[node name="InterfazJuego" parent="." unique_id=186075727 groups=["interfaz"] instance=ExtResource("2_whxdq")]
+offset_left = -2.0
+offset_top = 1.0
+offset_right = -2.0
+offset_bottom = 1.0

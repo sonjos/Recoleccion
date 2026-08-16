@@ -18,10 +18,4 @@ mesh = ExtResource("2_j62cu")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8125, 0.024536133)
 shape = SubResource("BoxShape3D_qn5ej")
 
-[node name="PuntoSalida" type="Marker3D" parent="." unique_id=198455296]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53442085, -0.74293464)
-
 [node name="IndicadorEstado" type="OmniLight3D" parent="." unique_id=1888000846]
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=292006509]
-transform = Transform3D(1, 0, 0, 0, 0.95820504, 0.28608242, 0, -0.28608242, 0.95820504, 0, 1.0870064, 3.1392803)

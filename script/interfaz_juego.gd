@@ -19,6 +19,7 @@ var edificio_generador: EdificioData = preload("res://Datos/GeneradorEnergia.tre
 var edificio_cantera: EdificioData = preload("res://Datos/Cantera.tres")
 var edificio_fundicion: EdificioData = preload("res://Datos/Fundicion.tres")
 var edificio_almacen: EdificioData = preload("res://Datos/Almacen.tres")
+var edificio_cinta: EdificioData = preload("res://Datos/cinta recta.tres") # <-- NUEVO: Recurso para la cinta
 
 var edificio_actual_inspeccionado: Edificio = null
 
@@ -38,13 +39,15 @@ func _ready() -> void:
 	if has_node("%BotonRecolector"):
 		%BotonRecolector.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_recolector, ""))
 	if has_node("%BotonGenerador"):
-		%BotonGenerador.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_generador, "generadores_eficientes"))
+		%BotonGenerador.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_generador, "electrificacion"))
 	if has_node("%BotonCantera"):
 		%BotonCantera.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_cantera, ""))
 	if has_node("%BotonFundicion"):
 		%BotonFundicion.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_fundicion, "tecnologia_fundicion"))
 	if has_node("%BotonAlmacen"):
 		%BotonAlmacen.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_almacen, "almacenamiento_avanzado"))
+	if has_node("%BotonCinta"):
+		%BotonCinta.pressed.connect(func(): _intentar_seleccionar_edificio(edificio_cinta, "")) # <-- NUEVO: Conexión del botón cinta
 
 	# --- CONEXIÓN DE BOTONES DE HERRAMIENTAS Y SISTEMA ---
 	if has_node("%BotonDemoler"):
@@ -146,18 +149,23 @@ func actualizar_estado_botones_construccion() -> void:
 	if has_node("%BotonFundicion"):
 		%BotonFundicion.disabled = not ResearchManager.esta_desbloqueada("tecnologia_fundicion")
 	if has_node("%BotonGenerador"):
-		%BotonGenerador.disabled = not ResearchManager.esta_desbloqueada("generadores_eficientes")
+		%BotonGenerador.disabled = not ResearchManager.esta_desbloqueada("electrificacion")
 	if has_node("%BotonAlmacen"):
 		%BotonAlmacen.disabled = not ResearchManager.esta_desbloqueada("almacenamiento_avanzado")
+	# Si la cinta requiere alguna tecnología en el futuro, puedes añadirla aquí (ej: %BotonCinta.disabled = ...)
 
 func _on_tecnologia_desbloqueada(_id_tech: String) -> void:
 	actualizar_estado_botones_construccion()
 
 func _intentar_seleccionar_edificio(datos: EdificioData, id_tech_requerida: String) -> void:
+	print("DEBUG -> Intentando construir con ID requerido: '", id_tech_requerida, "'")
 	if id_tech_requerida != "":
-		if typeof(ResearchManager) != TYPE_NIL and not ResearchManager.esta_desbloqueada(id_tech_requerida):
-			print("🔒 Necesitas investigar esta tecnología antes de construir.")
-			return
+		if typeof(ResearchManager) != TYPE_NIL:
+			var desbloqueada = ResearchManager.esta_desbloqueada(id_tech_requerida)
+			print("DEBUG -> ¿Está desbloqueada según ResearchManager?: ", desbloqueada)
+			if not desbloqueada:
+				print("🔒 Necesitas investigar esta tecnología antes de construir.")
+				return
 	edificio_seleccionado.emit(datos)
 
 
@@ -207,15 +215,11 @@ func mostrar_panel_detalle(edificio: Edificio) -> void:
 		%LabelProduccion.text = "Prod: " + str(edificio.datos.cantidad_producida) + " " + edificio.datos.tipo_recurso_producido
 		
 	if has_node("%LabelConsumo"):
-		# --- CORRECCIÓN SEGURA: Comprobamos qué variable de coste existe en el recurso sin que pete ---
 		var texto_consumo = "Ninguno"
-		if "coste_por" in edificio.datos and not edificio.datos.coste_por.is_empty():
-			texto_consumo = str(edificio.datos.coste_por)
-		elif "coste_por_tick" in edificio.datos and not edificio.datos.coste_por_tick.is_empty():
-			texto_consumo = str(edificio.datos.coste_por_tick)
-		elif "coste" in edificio.datos and not edificio.datos.coste.is_empty():
-			texto_consumo = str(edificio.datos.coste)
-			
+		if "coste_por_tick" in edificio.datos and edificio.datos.coste_por_tick != null:
+			if not edificio.datos.coste_por_tick.is_empty():
+				texto_consumo = str(edificio.datos.coste_por_tick)
+				
 		%LabelConsumo.text = "Consumo: " + texto_consumo
 
 func ocultar_panel_detalle() -> void:

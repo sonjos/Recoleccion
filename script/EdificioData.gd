@@ -3,7 +3,8 @@ extends Resource
 
 @export var nombre: String = "Edificio"
 @export var coste: Dictionary = {"madera": 10}
-
+enum TipoConstruccion { EDIFICIO, TRANSPORTADOR }
+@export var tipo_construccion: TipoConstruccion = TipoConstruccion.EDIFICIO
 # Producción
 @export var tipo_recurso_producido: String = "madera"
 @export var cantidad_producida: int = 1

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://bkrnwfqnc3ab6"]
+
+[ext_resource type="PackedScene" uid="uid://4m8mxs5142rs" path="res://escena/cintas/cinta_recta.tscn" id="1_odsdf"]
+[ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="2_4shjc"]
+
+[resource]
+script = ExtResource("2_4shjc")
+nombre = "cinta recta"
+coste = {
+"energia": 10.0,
+"madera": 10,
+"piedra": 10.0
+}
+tipo_construccion = 1
+tipo_recurso_producido = ""
+cantidad_producida = 0
+tasa_produccion = 0.0
+coste_por_tick = {
+"energia": 1.0
+}
+nivel_maximo = 0
+multiplicador_coste_mejora = 0.0
+multiplicador_produccion_mejora = 0.0
+escena_edificio = ExtResource("1_odsdf")
+metadata/_custom_type_script = "uid://cfi0tsx716snm"

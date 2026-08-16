@@ -29,22 +29,22 @@ layout_mode = 2
 
 [node name="LabelMadera" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1241264576]
 layout_mode = 2
-text = "Madera: 100"
+text = "🪵 100🪵"
 
 [node name="LabelPiedra" type="Label" parent="PanelContainer/HBoxContainer" unique_id=1709931985]
 layout_mode = 2
-text = "Piedra: 50"
+text = "🪨 50🪨"
 
 [node name="LabelEnergia" type="Label" parent="PanelContainer/HBoxContainer" unique_id=440526477]
 layout_mode = 2
-text = "Energia: 0"
+text = "🪫 0🪫 "
 
 [node name="LabelCarbon" type="Label" parent="PanelContainer/HBoxContainer" unique_id=2016302180]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Carbon:0"
+text = "⬛0⬛"
 
-[node name="PanelMenu" type="PanelContainer" parent="." unique_id=1123068491]
+[node name="PanelMenu" type="TabContainer" parent="." unique_id=859031823]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -55,61 +55,80 @@ offset_bottom = -24.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+current_tab = 0
 
-[node name="ContenedorBotones" type="ScrollContainer" parent="PanelMenu" unique_id=1097632985]
-custom_minimum_size = Vector2(50, 60)
+[node name="Edificios" type="ScrollContainer" parent="PanelMenu" unique_id=1735085112]
 layout_mode = 2
-size_flags_vertical = 8
-vertical_scroll_mode = 0
+metadata/_tab_index = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelMenu/ContenedorBotones" unique_id=1219982215]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMenu/Edificios" unique_id=254512825]
 layout_mode = 2
-theme_override_constants/separation = 7
 
-[node name="BotonRecolector" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=216614373]
+[node name="BotonCantera" type="Button" parent="PanelMenu/Edificios/HBoxContainer" unique_id=754642220]
 unique_name_in_owner = true
 layout_mode = 2
-text = "🪵 (20 M)"
+text = "🪨(🪵30)🪨"
 
-[node name="BotonGenerador" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1872063654]
+[node name="BotonFundicion" type="Button" parent="PanelMenu/Edificios/HBoxContainer" unique_id=277041843]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Generador (30M, 20P)"
+text = "⬛ (15M, 10P)⬛"
 
-[node name="BotonDemoler" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1722416425]
+[node name="BotonAlmacen" type="Button" parent="PanelMenu/Edificios/HBoxContainer" unique_id=1156449070]
 unique_name_in_owner = true
 layout_mode = 2
-text = "D 🗑️"
+text = "📦  (40M, 20P)📦  "
 
-[node name="BotonCancelar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1751796362]
+[node name="BotonRecolector" type="Button" parent="PanelMenu/Edificios/HBoxContainer" unique_id=216614373]
 unique_name_in_owner = true
 layout_mode = 2
-text = "C ❌"
+text = "🪵 (20 M)🪵"
 
-[node name="BotonGuardar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=2082723128]
+[node name="BotonGenerador" type="Button" parent="PanelMenu/Edificios/HBoxContainer" unique_id=1872063654]
 unique_name_in_owner = true
 layout_mode = 2
-text = "G💾"
+text = "🪫(30M, 20P)🪫"
 
-[node name="BotonCargar" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1462072349]
+[node name="Cintas" type="ScrollContainer" parent="PanelMenu" unique_id=608493840]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMenu/Cintas" unique_id=1622854418]
+layout_mode = 2
+
+[node name="BotonCinta" type="Button" parent="PanelMenu/Cintas/HBoxContainer" unique_id=1656295098]
 unique_name_in_owner = true
 layout_mode = 2
-text = "C📂"
+text = "Cinta recta(🪫1, 🪨10, 🪵10)"
 
-[node name="BotonFundicion" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=277041843]
+[node name="Sistema_accciones" type="ScrollContainer" parent="PanelMenu" unique_id=353196554]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelMenu/Sistema_accciones" unique_id=1727316181]
+layout_mode = 2
+
+[node name="BotonCancelar" type="Button" parent="PanelMenu/Sistema_accciones/HBoxContainer" unique_id=1751796362]
 unique_name_in_owner = true
 layout_mode = 2
-text = "Fundición (15M, 10P)"
+text = "❌Cancelar ❌"
 
-[node name="BotonCantera" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=754642220]
+[node name="BotonDemoler" type="Button" parent="PanelMenu/Sistema_accciones/HBoxContainer" unique_id=1722416425]
 unique_name_in_owner = true
 layout_mode = 2
-text = "🪨(30)"
+text = "🗑️Destruir 🗑️"
 
-[node name="BotonAlmacen" type="Button" parent="PanelMenu/ContenedorBotones/HBoxContainer" unique_id=1156449070]
+[node name="BotonGuardar" type="Button" parent="PanelMenu/Sistema_accciones/HBoxContainer" unique_id=2082723128]
 unique_name_in_owner = true
 layout_mode = 2
-text = "📦 Almacén (40M, 20P)"
+text = "💾Guardar💾"
+
+[node name="BotonCargar" type="Button" parent="PanelMenu/Sistema_accciones/HBoxContainer" unique_id=1462072349]
+unique_name_in_owner = true
+layout_mode = 2
+text = "📂Cargar📂"
 
 [node name="PanelDetalles" type="PanelContainer" parent="." unique_id=2016026613]
 unique_name_in_owner = true

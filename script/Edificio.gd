@@ -3,7 +3,7 @@ class_name Edificio
 
 @export var datos: EdificioData
 var nivel_actual: int = 1
-
+var nodo_indicador: OmniLight3D = null
 var escena_texto_flotante: PackedScene = preload("res://escena/texto_flotante.tscn")
 
 var esta_parado: bool = false
@@ -22,28 +22,62 @@ func _ready() -> void:
 	nodo_alerta.outline_size = 8
 	nodo_alerta.modulate = Color(1.0, 0.3, 0.2)
 	nodo_alerta.visible = false
+	
+	nodo_indicador = OmniLight3D.new()
+	nodo_indicador.position = Vector3(0, 1.0, 0)
+	nodo_indicador.omni_range = 2
+	nodo_indicador.light_energy = 0.0 # Nace apagado
+	nodo_indicador.visible = false
+	nodo_indicador.shadow_enabled = false
+	add_child(nodo_indicador)
 	add_child(nodo_alerta)
 	
-	# Área de clic robusta garantizada en el nodo raíz
 	var area = Area3D.new()
 	area.name = "AreaClicAutomatica"
 	var col = CollisionShape3D.new()
 	var shape = BoxShape3D.new()
-	shape.size = Vector3(2.2, 2.5, 2.2) # <--- Aumentamos un poco el tamaño para que sea muy fácil de pulsar
+	shape.size = Vector3(2.2, 2.5, 2.2)
 	col.shape = shape
 	area.add_child(col)
-	
-	# Elevamos un poco la posición del área para que envuelva bien todo el edificio
 	area.position = Vector3(0, 1.0, 0)
-	
 	add_child(area)
 	
 	if not area.input_event.is_connected(_on_area_input_event):
 		area.input_event.connect(_on_area_input_event)
 
 
+# --- NUEVA FUNCIÓN AUXILIAR PARA CONTROL VISUAL LIMPIO ---
+func actualizar_indicador_visual(color: Color, activo: bool) -> void:
+	if not nodo_indicador: return
+	nodo_indicador.visible = activo
+	if activo:
+		nodo_indicador.light_color = color
+		nodo_indicador.light_energy = 2.01 # Fuerza el refresco en el motor de Godot
+	else:
+		nodo_indicador.light_energy = 0.0
+
+
+func mostrar_alerta_fija(mensaje: String) -> void:
+	esta_parado = true
+	if nodo_alerta:
+		nodo_alerta.text = mensaje
+		nodo_alerta.visible = true
+	
+	# Alerta fija = ROJO seguro
+	actualizar_indicador_visual(Color.RED, true)
+
+
+func ocultar_alerta() -> void:
+	esta_parado = false
+	if nodo_alerta:
+		nodo_alerta.visible = false
+		
+	# Produciendo = VERDE seguro
+	actualizar_indicador_visual(Color.GREEN, true)
+
+
 func _process(delta: float) -> void:
-	if not esta_parado:
+	if not esta_parado or (nodo_alerta and nodo_alerta.text == "📦 Almacén lleno"):
 		tiempo_acumulado_tick += delta
 		if tiempo_acumulado_tick >= INTERVALO_TICK:
 			tiempo_acumulado_tick = 0.0
@@ -74,42 +108,15 @@ func inicializar(p_datos: EdificioData) -> void:
 	datos = p_datos
 	if not datos: return
 
-	# Si usa una escena de edificio detallada, la añadimos de forma segura
 	if datos.escena_edificio:
 		var instancia_escena = datos.escena_edificio.instantiate()
 		add_child(instancia_escena)
-
-	if has_node("MeshInstance3D"):
-		if datos.modelo_mesh:
-			$MeshInstance3D.mesh = datos.modelo_mesh
-		else:
-			var malla = BoxMesh.new()
-			malla.size = Vector3(1.0, 1.0, 1.0)
-			$MeshInstance3D.mesh = malla
-			
-			var mat = StandardMaterial3D.new()
-			match datos.nombre.to_lower():
-				"almacén", "almacen":
-					mat.albedo_color = Color(0.8, 0.5, 0.2)
-				"recolector", "recolector madera":
-					mat.albedo_color = Color(0.2, 0.8, 0.2)
-				"generador", "generador energia":
-					mat.albedo_color = Color(0.9, 0.9, 0.2)
-				"cantera":
-					mat.albedo_color = Color(0.6, 0.6, 0.6)
-				"fundición", "fundicion":
-					mat.albedo_color = Color(0.8, 0.2, 0.2)
-				_:
-					mat.albedo_color = Color(0.4, 0.4, 0.8)
-					
-			$MeshInstance3D.material_override = mat
-
 
 func generar_recursos_tick(_intervalo: float) -> void:
 	if not datos or datos.tipo_recurso_producido == "": return
 
 	if ResourceManager.esta_almacen_lleno(datos.tipo_recurso_producido):
-		ocultar_alerta()
+		mostrar_alerta_fija("📦 Almacén lleno")
 		return
 
 	if "energia" in datos.coste_por_tick and not ResourceManager.red_electrica_estable:
@@ -131,6 +138,12 @@ func generar_recursos_tick(_intervalo: float) -> void:
 	if cant > 0:
 		ResourceManager.agregar_recurso(datos.tipo_recurso_producido, cant)
 		
+		# --- FORZAMOS EL VERDE AQUÍ DIRECTAMENTE ---
+		if nodo_indicador:
+			nodo_indicador.visible = true
+			nodo_indicador.light_color = Color.GREEN
+			nodo_indicador.light_energy = 10.0
+			
 		if escena_texto_flotante:
 			var txt = escena_texto_flotante.instantiate()
 			get_parent().add_child(txt)
@@ -138,20 +151,6 @@ func generar_recursos_tick(_intervalo: float) -> void:
 			
 			if txt.has_method("mostrar_texto"):
 				txt.mostrar_texto("+" + str(cant) + " " + datos.tipo_recurso_producido)
-
-
-func mostrar_alerta_fija(mensaje: String) -> void:
-	esta_parado = true
-	if nodo_alerta:
-		nodo_alerta.text = mensaje
-		nodo_alerta.visible = true
-
-
-func ocultar_alerta() -> void:
-	esta_parado = false
-	if nodo_alerta:
-		nodo_alerta.visible = false
-
 
 func mejorar_edificio() -> bool:
 	if not datos: return false
@@ -175,7 +174,7 @@ func mejorar_edificio() -> bool:
 
 func _on_area_input_event(_camera: Node, event: InputEvent, _position: Vector3, _normal: Vector3, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		print("🖱️ ¡Clic detectado en el edificio: ", name)
+		
 		var interfaz = get_tree().get_first_node_in_group("interfaz")
 		if interfaz and interfaz.has_method("mostrar_panel_detalle"):
 			interfaz.mostrar_panel_detalle(self)

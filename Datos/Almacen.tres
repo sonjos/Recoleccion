@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="EdificioData" format=3 uid="uid://cyinfrpfde5w7"]
 
+[ext_resource type="PackedScene" uid="uid://c0xb5x5wfygo1" path="res://escena/edificios/almacen.tscn" id="1_3pd35"]
 [ext_resource type="Script" uid="uid://cfi0tsx716snm" path="res://script/EdificioData.gd" id="1_xj2t5"]
 
 [resource]
@@ -15,4 +16,5 @@ capacidad_almacen = {
 "madera": 300.0,
 "piedra": 300.0
 }
+escena_edificio = ExtResource("1_3pd35")
 metadata/_custom_type_script = "uid://cfi0tsx716snm"
